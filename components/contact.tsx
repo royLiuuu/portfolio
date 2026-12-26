@@ -2,7 +2,6 @@
 
 import type React from "react"
 
-import { useState } from "react"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -11,25 +10,28 @@ import { Button } from "@/components/ui/button"
 import { useToast } from "@/hooks/use-toast"
 import { Mail, Phone, MapPin } from "lucide-react"
 import { useMutation } from '@tanstack/react-query'
-import { supabase } from '@/lib/supabase'
 
 interface ContactFormValues {
   name: string
   email: string
   subject: string
   message: string
-  source: 'portfolio'
 }
 
 const saveContactMessage = async (data: ContactFormValues) => {
-  const { error } = await supabase.from('contact_message').insert([{...data, source: 'portfolio'}])
-  if (error) throw error
+  const response = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  })
+  if (!response.ok) {
+    const result = await response.json().catch(() => null)
+    throw new Error(result?.error ?? "Failed to send message. Please try again later.")
+  }
 }
 
 export default function Contact() {
   const { toast } = useToast()
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
   const mutation = useMutation({
     mutationFn: saveContactMessage,
     onSuccess: () => {
@@ -39,30 +41,27 @@ export default function Contact() {
           "Thank you for reaching out. I'll get back to you soon.",
       })
     },
-    onError: () => {
+    onError: (error) => {
       toast({
         title: 'Error',
-        description: 'Failed to send message. Please try again later.',
+        description: error.message,
       })
     },
   })
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setIsSubmitting(true)
 
-    const formData = new FormData(e.currentTarget)
+    const form = e.currentTarget
+    const formData = new FormData(form)
     const values: ContactFormValues = {
       name: formData.get('name') as string,
       email: formData.get('email') as string,
       subject: formData.get('subject') as string,
       message: formData.get('message') as string,
-      source: 'portfolio'
     }
 
-    await mutation.mutateAsync(values)
-    setIsSubmitting(false)
-    e.currentTarget.reset()
+    mutation.mutate(values, { onSuccess: () => form.reset() })
   }
 
   return (
@@ -153,8 +152,8 @@ export default function Contact() {
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button type="submit" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting ? "Sending..." : "Send Message"}
+                  <Button type="submit" className="w-full" disabled={mutation.isPending}>
+                    {mutation.isPending ? "Sending..." : "Send Message"}
                   </Button>
                 </CardFooter>
               </form>
