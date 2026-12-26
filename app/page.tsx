@@ -1,4 +1,5 @@
 import Hero from "@/components/hero"
+import About from "@/components/about"
 import Skills from "@/components/skills"
 // import Projects from "@/components/projects"
 import Experience from "@/components/experience"
@@ -16,9 +17,10 @@ export default function Home() {
       </div>
       
       <Hero />
-      <Skills />
+      <About />
       {/* <Projects /> */}
       <Experience />
+      <Skills />
       <Education />
       <Contact />
       <Footer />

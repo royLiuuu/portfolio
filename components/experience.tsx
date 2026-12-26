@@ -7,6 +7,20 @@ import { Badge } from "@/components/ui/badge"
 export default function Experience() {
   const experiences = [
     {
+      company: "Commonwealth Bank, Sydney",
+      position: "Senior Software Engineer",
+      period: "Feb 2026 - Present",
+      description: [
+        "Designed and developed cloud-native backend services for a merchant payments platform, supporting core payment processing, card payments, payment instrument management, and banking integrations.",
+        "Contributed to the implementation of 3-D Secure (3DS) authentication, payment instrument tokenisation, and network token integration, enhancing payment security and supporting modern card payment capabilities.",
+        "Engineered scalable microservices using Java 25, Spring Boot, Spring WebFlux, and AWS, leveraging DynamoDB, SQS, Lambda, EventBridge, Secrets Manager, and SSM Parameter Store.",
+        "Developed secure BECS direct debit capabilities, covering mandate lifecycle management, transaction processing, and SFTP-based banking integrations.",
+        "Established comprehensive automated testing across unit, integration, BDD, and contract testing, leveraging Cucumber and GitHub Actions to strengthen API reliability and CI/CD delivery.",
+        "Applied AI-assisted engineering workflows using Claude Code, custom Agent Skills, and prompt engineering to accelerate technical discovery, software development, refactoring, and code review.",
+      ],
+      technologies: ["Java 25", "Spring Boot", "Spring WebFlux", "AWS", "Merchant Payments", "3DS", "Payment Tokenisation", "Cucumber", "Claude Code"],
+    },
+    {
       company: "Racial Justice Centre, Sydney",
       position: "Software Engineer (Volunteer)",
       period: "Nov 2024 - Present",
@@ -15,20 +29,12 @@ export default function Experience() {
       technologies: ["WordPress", "Divi", "JavaScript", "HTML", "CSS", "Salesforce", "Figma"],
     },
     {
-      company: "KIDSFIRST, Sydney",
-      position: "Full Stack Developer & Solution Architect",
-      period: "July 2024 - Present",
+      company: "KidsFirst, Sydney",
+      position: "Technology Specialist",
+      period: "Nov 2023 - Mar 2026",
       description:
-        "Independently architected and developed comprehensive AI evaluation platform using React, Next.js, and TypeScript. Implemented Role-Based Access Control (RBAC) system and built AI parameter management interface. Created red team testing framework and engineered dual evaluation system that reduced assessment time by 60%.",
-      technologies: ["React", "Next.js", "TypeScript", "RBAC", "AI/ML", "LLM", "AWS"],
-    },
-    {
-      company: "KIDSFIRST, Sydney",
-      position: "Solution Architect (Weekend Role)",
-      period: "Nov 2023 - June 2024",
-      description:
-        "Provided strategic technical leadership during project initialization phase. Conducted technology feasibility studies and directed technology stack selection. Designed scalable AWS infrastructure and reviewed API designs and database schemas for outsourced teams.",
-      technologies: ["AWS", "System Architecture", "API Design", "Database Design"],
+        "Led technology selection and designed AWS infrastructure, reviewing API and database designs. Architected and built an AI evaluation platform with React, Next.js, and TypeScript, including role-based access control, AI parameter management, and a dual evaluation system that reduced assessment time by 60%.",
+      technologies: ["React", "Next.js", "TypeScript", "AWS", "Solution Architecture", "LLM Evaluation", "RBAC"],
     },
     {
       company: "Shanghai Ninerun Network Technology Co., Ltd.",
@@ -96,8 +102,8 @@ export default function Experience() {
           whileInView="show"
           viewport={{ once: true }}
         >
-          {experiences.map((exp, index) => (
-            <motion.div key={index} variants={item}>
+          {experiences.map((exp) => (
+            <motion.div key={exp.company} variants={item}>
               <Card>
                 <CardHeader>
                   <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
@@ -111,7 +117,13 @@ export default function Experience() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="mb-4">{exp.description}</p>
+                  {Array.isArray(exp.description) ? (
+                    <ul className="mb-4 list-disc space-y-2 pl-5">
+                      {exp.description.map((point) => <li key={point}>{point}</li>)}
+                    </ul>
+                  ) : (
+                    <p className="mb-4">{exp.description}</p>
+                  )}
                   <div className="flex flex-wrap gap-2">
                     {exp.technologies.map((tech) => (
                       <Badge key={tech} variant="secondary" className="text-xs">

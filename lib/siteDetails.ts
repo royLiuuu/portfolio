@@ -1,9 +1,10 @@
 export const siteDetails = {
     siteName: 'royco',
     siteUrl: 'https://www.roy-co.au/',
+    role: 'Senior Software Engineer',
     metadata: {
-        title: 'royco',
-        description: 'Roy-Co is the personal website of a full stack engineer with 10+ years of Java backend experience, now building AI-enhanced web platforms in Sydney.',
+        title: 'Roy Liu | Senior Software Engineer',
+        description: 'Roy Liu is a senior software engineer in Sydney with 10+ years of experience in Java backend engineering, solution architecture, distributed systems, payments, and AI engineering.',
     },
     language: 'en-us',
     locale: 'en-US',

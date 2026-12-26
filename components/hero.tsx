@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Github, Linkedin, Mail } from "lucide-react"
 import { motion } from "framer-motion"
 import Link from "next/link"
+import { siteDetails } from "@/lib/siteDetails"
 
 export default function Hero() {
   const [mounted, setMounted] = useState(false)
@@ -27,11 +28,13 @@ export default function Hero() {
           >
             <div className="space-y-2">
               <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">Roy Liu</h1>
-              <p className="text-xl text-muted-foreground">Software Engineer</p>
+              <p className="text-xl font-medium">{siteDetails.role}</p>
+              <p className="text-base text-muted-foreground">
+                Java, Spring Boot &amp; AWS · Solution Architecture · Distributed Systems · Payments · AI Engineering
+              </p>
             </div>
             <p className="max-w-[600px] text-muted-foreground md:text-xl">
-              I build robust, scalable applications with modern technologies. Passionate about clean code, performance
-              optimization, and creating exceptional user experiences.
+              I build cloud-native services for Commonwealth Bank’s merchant payments platform. Based in Sydney, Australia.
             </p>
             <div className="flex flex-col gap-2 min-[400px]:flex-row">
               <Button className="gap-1" onClick={() => window.location.href = "#contact"}>
